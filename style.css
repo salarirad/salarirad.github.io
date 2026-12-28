@@ -150,7 +150,7 @@ h1 {
   .zorba img { position: static; height: auto; aspect-ratio: 4 / 5; }
   .site-head nav { gap: 0.4rem 0.9rem; }
   .door > summary { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: 0.35rem 1rem; }
-  .door .mark { grid-column: 2; grid-row: 1; }
+  .door > summary > .mark { grid-column: 2; grid-row: 1; }
   .door .teaser, .door .lede { grid-column: 1 / -1; grid-row: 2; }
   .door[open] > summary .lede { font-size: 1.15rem; }
 }
