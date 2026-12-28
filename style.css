@@ -150,7 +150,7 @@ h1 {
   .zorba img { position: static; height: auto; aspect-ratio: 4 / 5; }
   .site-head nav { gap: 0.4rem 0.9rem; }
   .door > summary { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: 0.35rem 1rem; }
-  .door .mark { grid-column: 2; grid-row: 1; }
+  .door > summary > .mark { grid-column: 2; grid-row: 1; }
   .door .teaser, .door .lede { grid-column: 1 / -1; grid-row: 2; }
   .door[open] > summary .lede { font-size: 1.15rem; }
 }
@@ -216,6 +216,15 @@ h1 {
 .paper .cite { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin: 0 0 0.5rem; }
 .paper .status { color: var(--accent); font-weight: 500; }
 .paper .why { margin: 0; max-width: var(--measure); }
+/* First-page thumbnail beside each paper. */
+.paper:has(> .thumb) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.thumb { display: block; margin-top: 0.3rem; border-radius: 4px; }
+.thumb img {
+  display: block; width: 100%; height: auto; background: #fff;
+  border: 1px solid var(--rule); border-radius: 4px; transition: border-color 120ms ease;
+}
+.thumb:hover img { border-color: var(--accent); }
+@media (max-width: 720px) { .paper:has(> .thumb) { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; } }
 .more { font-family: var(--display); margin-block: 1.5rem 0; }
 
 /* Tools: each tool is a row; the years column carries the lineage. */
